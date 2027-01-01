@@ -1,0 +1,27 @@
+import math
+class Solution:
+    def check(self, piles: List[int], rate: int, hours: int) -> bool:
+        for pile in piles:
+            if pile > rate:
+                x = pile // rate
+                hours = hours - x
+                if pile % rate != 0:
+                    hours = hours - 1
+            else:
+                hours = hours - 1
+
+        if hours >= 0:
+            return True
+        else:
+            return False
+
+    def minEatingSpeed(self, piles: List[int], h: int) -> int:
+        low, high = 1, max(piles)
+
+        while low < high:
+            num = low + ( ( high - low ) // 2 )
+            if self.check(piles, num, h):
+                high = num
+            else: 
+                low = num + 1
+        return low
